@@ -1,18 +1,19 @@
-import Form from "./components/Form"
-import Header from "./components/Header"
-import Footer from "./components/Footer"
-
+import Login from "./pages/Login"
+import Register from "./pages/Register"
+import Dashboard from "./pages/Dashboard"
+import TaskPage from "./pages/TaskPage"
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom"
 function App() {
  
   return (
-   <>
-   <Header/>
-   <div className="h-[83vh]">
-    <Form/>
-   </div>
-   
-   <Footer/>
-   </>
+   <BrowserRouter>
+    <Routes>
+      <Route path='/' element={<Login/>} />
+      <Route path='/register' element={<Register/>} />
+      <Route path='/dashboard' element={<Dashboard/>} />
+      <Route path='/tasks' element={<TaskPage/>} />
+    </Routes>
+   </BrowserRouter>
     
   )
 }

@@ -1,3 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #043E9A;
+  --color-secondary: #70A5FB;
+  --color-dark-bg: #1e293b;
+  --spacing-sidebar:250px;
 
+}
