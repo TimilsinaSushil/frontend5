@@ -3,18 +3,25 @@ import Register from "./pages/Register"
 import Dashboard from "./pages/Dashboard"
 import TaskPage from "./pages/TaskPage"
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom"
+import ProtectedRoute from "./components/ProtectedRoute"
+
 function App() {
- 
+
   return (
-   <BrowserRouter>
-    <Routes>
-      <Route path='/' element={<Login/>} />
-      <Route path='/register' element={<Register/>} />
-      <Route path='/dashboard' element={<Dashboard/>} />
-      <Route path='/tasks' element={<TaskPage/>} />
-    </Routes>
-   </BrowserRouter>
-    
+    <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<Login />} />
+        <Route path='/register' element={<Register />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route path='/dashboard' element={<Dashboard />} />
+          <Route path='/tasks' element={<TaskPage />} />
+        </Route>
+
+
+      </Routes>
+    </BrowserRouter>
+
   )
 }
 
