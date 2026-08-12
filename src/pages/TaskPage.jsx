@@ -11,6 +11,8 @@ const TaskPage = () => {
     const [isOpenModel, setIsOpenModel] = useState(false)
     const [isEdit, setIsEdit] = useState(false)
     const [taskId, setTaskId] = useState(null)
+    const [summaries, setSummaries] = useState({});
+    const [loadingTaskId, setLoadingTaskId] = useState(null);
 
     const fetchTasks = async () => {
         const response = await axios.get(`${API_URL}/task`, {
@@ -35,16 +37,25 @@ const TaskPage = () => {
         }
     }
 
-    const createTask = async () => {
-        const response = await axios.post(`${API_URL}/task`, {
-            headers: {
-                Authorization: `Bearer ${localStorage.getItem('token')}`,
-            },
-        }, formData)
-        if (response.status === 201) {
-            setTasks([...tasks, response.data]);
+    const summarizeTask = async (id) => {
+        try {
+            setLoadingTaskId(id);
+            const response = await axios.get(`${API_URL}/task/summarize/${id}`, {
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem('token')}`,
+                }
+            });
+
+            setSummaries((prev) => ({
+                ...prev,
+                [id]: response.data.summary
+            }));
+        } catch (error) {
+            console.error('Error summarizing task:', error);
+        } finally {
+            setLoadingTaskId(null);
         }
-    }
+    };
 
     const editTask = async (task) => {
         setFormData(task);
@@ -54,11 +65,11 @@ const TaskPage = () => {
     }
 
     const updateTask = async (id) => {
-        const response = await axios.put(`${API_URL}/task/${id}`, {
+        const response = await axios.put(`${API_URL}/task/${id}`, formData, {
             headers: {
                 Authorization: `Bearer ${localStorage.getItem('token')}`,
             },
-        }, formData);
+        });
         if (response.status === 200) {
             setTasks(tasks.map((task) => task._id === id ? response.data : task));
         }
@@ -110,7 +121,14 @@ const TaskPage = () => {
                             <div className="flex gap-5">
                                 <button className="bg-primary text-white p-2 rounded-md " onClick={() => deleteTask(task._id)}>Delete</button>
                                 <button className="bg-primary text-white p-4 rounded-md" onClick={() => editTask(task)}>Edit</button>
+                                <button className="bg-primary text-white p-4 rounded-md" onClick={() => summarizeTask(task._id)}>Get Summary</button>
                             </div>
+                            {summaries[task._id] && (
+                                <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-md text-sm text-gray-700">
+                                    <span className="font-semibold text-blue-900 block mb-1">Summary:</span>
+                                    {summaries[task._id]}
+                                </div>
+                            )}
                         </div>
                     ))
                 }
